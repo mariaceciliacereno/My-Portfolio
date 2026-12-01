@@ -33,7 +33,6 @@ const QUICK_COMMANDS = [
   'skills',
   'projects',
   'blog',
-  'resume',
   'contact',
   'clear',
 ];
@@ -91,7 +90,6 @@ export function TerminalModal({ open, onClose, onNavigate }: TerminalModalProps)
         '  skills        — Dynamic technical skill proficiencies',
         '  projects      — Academic & web projects (Vercel / Netlify)',
         '  blog          — Published Computer Science insights',
-        '  resume        — Professional summary, capstone, OJT & education',
         '  contact       — Direct email & contact form',
         '  clear         — Clear terminal output',
       ];
@@ -123,12 +121,6 @@ export function TerminalModal({ open, onClose, onNavigate }: TerminalModalProps)
         (b, i) => `0${i + 1}. ${b.title} (${b.publishedAt} · ${b.category})`
       );
       actionView = { label: 'Return to Home Dispatch', view: 'home' };
-    } else if (cmd === 'resume') {
-      outputs = [
-        `Resume ready for ${OWNER_PROFILE.fullName}`,
-        'Covers professional summary, capstone project, OJT experience, education, and skills.',
-      ];
-      actionView = { label: 'Open My Resume', view: 'resume' };
     } else if (cmd === 'contact') {
       outputs = [
         `Direct Email: ${OWNER_PROFILE.email}`,
@@ -277,7 +269,7 @@ export function TerminalModal({ open, onClose, onNavigate }: TerminalModalProps)
               type="text"
               value={inputCmd}
               onChange={(e) => setInputCmd(e.target.value)}
-              placeholder="Type 'about', 'education', 'skills', 'projects', 'resume', 'help'..."
+              placeholder="Type 'about', 'education', 'skills', 'projects', 'contact', 'help'..."
               className="w-full bg-transparent text-slate-100 placeholder:text-slate-500 focus:outline-none"
             />
           </form>

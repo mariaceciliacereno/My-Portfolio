@@ -13,7 +13,6 @@ const FOOTER_VIEWS: { id: ViewId; label: string }[] = [
   { id: 'education', label: 'My Education' },
   { id: 'skills', label: 'My Skills' },
   { id: 'projects', label: 'My Projects' },
-  { id: 'resume', label: 'My Resume' },
   { id: 'contact', label: 'Contact Me' },
 ];
 

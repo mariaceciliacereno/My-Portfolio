@@ -4,5 +4,4 @@ export type ViewId =
   | 'education'
   | 'skills'
   | 'projects'
-  | 'resume'
   | 'contact';

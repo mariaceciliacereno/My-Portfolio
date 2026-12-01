@@ -62,38 +62,6 @@ export interface EducationEntry {
   coursework: string[];
 }
 
-export interface ResumeExperience {
-  id: string;
-  role: string;
-  organization: string;
-  location: string;
-  period: string;
-  bullets: string[];
-}
-
-export interface CombinationResumeData {
-  fullName: string;
-  address: string;
-  contactNumber: string;
-  email: string;
-  photoUrl: string;
-  pdfPath: string;
-  professionalSummary: string;
-  coreCompetencies: string[];
-  capstoneProject: {
-    title: string;
-    bullets: string[];
-  };
-  practicalExperience: ResumeExperience[];
-  educationalBackground: {
-    level: string;
-    institution: string;
-    location?: string;
-    yearLabel: string;
-  }[];
-  technicalSkills: string[];
-}
-
 export const OWNER_PROFILE = {
   brandTitle: 'SHINOBU KOCHO · DARK MAGI',
   themeSubtitle: 'Demon Slayer · Insect Hashira Edition',
@@ -152,80 +120,6 @@ export const EDUCATION_RECORDS: EducationEntry[] = [
     ],
   },
 ];
-
-export const COMBINATION_RESUME: CombinationResumeData = {
-  fullName: 'MARIA CECILIA CERENO',
-  address: 'San Francisco, Balatan, Camarines Sur, Philippines',
-  contactNumber: '09674013751',
-  email: 'mariaceciliacereno58@gmail.com',
-  photoUrl: '/assets/aistudio/picture-maker-2x2-1793090860144_f9f0004c.png',
-  pdfPath: '/assets/aistudio/Combination_Resume_860b0c39.pdf',
-  professionalSummary:
-    "A motivated Bachelor of Science in Computer Science graduate with academic experience in system development and practical office experience through on-the-job training at ACLC College of Iriga, Inc. Interested in applying computer science knowledge, developing technical skills, and contributing to an organization's daily operations and technology-related projects.",
-  coreCompetencies: [
-    'Basic programming and web development',
-    'Database management fundamentals',
-    'Computer operations and troubleshooting',
-    'Office administration support',
-    'Document organization',
-    'Teamwork and communication',
-    'Time management and problem-solving',
-  ],
-  capstoneProject: {
-    title:
-      'Computer Laboratory Monitoring and Management System Using Fingerprint Authentication for ACLC College of Iriga, Inc.',
-    bullets: [
-      'Focused on developing a system concept for computer laboratory monitoring and management.',
-      'Applied computer science concepts to user authentication and computer usage monitoring.',
-      'Explored ways to record laboratory sessions and improve the organization of usage information.',
-    ],
-  },
-  practicalExperience: [
-    {
-      id: 'ojt-aclc',
-      role: 'Office OJT Trainee',
-      organization: 'ACLC College of Iriga, Inc.',
-      location: 'Iriga City, Camarines Sur',
-      period: 'Practical Training',
-      bullets: [
-        'Assisted with assigned office activities.',
-        'Gained exposure to workplace procedures and office organization.',
-        'Practiced professional communication and teamwork.',
-        'Developed responsibility and time-management skills.',
-      ],
-    },
-  ],
-  educationalBackground: [
-    {
-      level: 'Bachelor of Science in Computer Science',
-      institution: 'ACLC College of Iriga, Inc.',
-      location: 'Iriga City, Camarines Sur',
-      yearLabel: 'Graduation Year: 2026–2027',
-    },
-    {
-      level: 'Senior High School',
-      institution: 'Malawag National High School',
-      yearLabel: 'Completion Year: 2021–2022',
-    },
-    {
-      level: 'Junior High School',
-      institution: 'Malawag National High School',
-      yearLabel: 'Completion Year: 2019–2020',
-    },
-    {
-      level: 'Elementary',
-      institution: 'San Francisco Elementary School',
-      yearLabel: 'Completion Year: 2018–2019',
-    },
-  ],
-  technicalSkills: [
-    'Microsoft Office applications',
-    'Basic programming concepts',
-    'Web development fundamentals',
-    'Database concepts',
-    'Basic computer troubleshooting',
-  ],
-};
 
 export const ACADEMIC_PROJECTS: AcademicProject[] = [
   {
@@ -541,7 +435,7 @@ export const CAREER_PROFILES: CareerProfile[] = [
     focus: 'Philippines · Office Administration, IT Support & Junior Web Roles',
     url: 'https://www.jobstreet.com',
     highlights: [
-      'Complete educational background & Combination Resume attached',
+      'Complete educational background & Computer Science credentials',
       'Ready for junior web, computer operations & office support roles',
       'Immediate availability for interviews',
     ],
@@ -549,13 +443,13 @@ export const CAREER_PROFILES: CareerProfile[] = [
   {
     id: 'indeed',
     platform: 'Indeed',
-    verificationNote: 'Published Resume',
+    verificationNote: 'Published Profile',
     headline: 'Computer Science Undergraduate · System & Office Support',
     handle: 'Maria Cecilia Cereno',
     focus: 'Programming Concepts, Web Fundamentals, Database & Troubleshooting',
     url: 'https://www.indeed.com',
     highlights: [
-      'Combination resume uploaded covering Capstone and ACLC OJT training',
+      'Candidate profile covering Capstone and ACLC OJT training',
       'Competencies in Microsoft Office, documentation & web basics',
       'Targeting entry-level tech operations & junior developer tracks',
     ],

@@ -5,15 +5,13 @@ import {
   ChevronLeft,
   ChevronRight,
   Music,
-  Pause,
-  Play,
   Volume2,
   VolumeX,
   X,
 } from 'lucide-react';
 import { BLOG_POSTS, BlogPost, HERO_METRICS, OWNER_PROFILE } from '../data/portfolioData';
 import { ViewId } from '../types/navigation';
-import { MusicMood, soundEngine } from '../utils/soundEngine';
+import { soundEngine } from '../utils/soundEngine';
 import { MysticalSigilRing } from './MysticalSigilRing';
 import { ScrollSpotlightFrame } from './ScrollSpotlightFrame';
 
@@ -21,24 +19,16 @@ const SHINOBU_VIDEO_URL = '/assets/aistudio/shinobu_7212ae98.mp4';
 
 interface HeroSectionProps {
   onNavigate: (view: ViewId) => void;
-  ambientOn: boolean;
-  onToggleAmbient: () => void;
   sfxMuted: boolean;
   onToggleSfx: () => void;
-  mood: MusicMood;
-  onChangeMood: (mood: MusicMood) => void;
   volume: number;
   onVolumeChange: (vol: number) => void;
 }
 
 export function HeroSection({
   onNavigate,
-  ambientOn,
-  onToggleAmbient,
   sfxMuted,
   onToggleSfx,
-  mood,
-  onChangeMood,
   volume,
   onVolumeChange,
 }: HeroSectionProps) {
@@ -111,79 +101,43 @@ export function HeroSection({
             >
               About Me
             </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                soundEngine.playSfx('click');
-                onNavigate('resume');
-              }}
-              className="inline-flex min-h-[44px] items-center whitespace-nowrap shrink-0 rounded-xl border border-slate-300/25 bg-[#110a24]/70 px-5 py-2.5 text-sm font-semibold text-slate-200 transition-colors duration-150 hover:border-purple-400/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
-            >
-              My Resume
-            </button>
           </div>
 
-          {/* Permanent Infinity Castle & Shinobu Wisteria Audio Console */}
-          <div className="mt-6 rounded-xl border border-[#d4af37]/25 bg-[#0c0718]/90 p-3.5 backdrop-blur-sm">
+          {/* Permanent Infinity Castle Background Audio Volume & SFX Bar */}
+          <div className="mt-6 rounded-xl border border-[#d4af37]/25 bg-[#0c0718]/90 px-4 py-3 backdrop-blur-sm">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={onToggleAmbient}
-                  className={`inline-flex min-h-[38px] items-center gap-2 whitespace-nowrap shrink-0 rounded-lg border px-4 py-1.5 text-xs font-semibold transition-colors ${
-                    ambientOn
-                      ? 'border-[#e4c15a] bg-[#d4af37]/20 text-[#f5dfa0] shadow-[0_0_16px_rgba(212,175,55,0.3)]'
-                      : 'border-[#d4af37]/40 bg-[#150e28] text-slate-100 hover:border-[#e4c15a]'
-                  }`}
-                >
-                  {ambientOn ? (
-                    <>
-                      <Pause className="h-3.5 w-3.5 text-[#e4c15a]" aria-hidden="true" />
-                      <span>
-                        {mood === 'infinity' ? 'Pause Infinity Castle' : 'Pause Wisteria'}
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <Play className="h-3.5 w-3.5 text-[#e4c15a]" aria-hidden="true" />
-                      <span>
-                        {mood === 'infinity' ? 'Play Infinity Castle' : 'Play Shinobu Wisteria'}
-                      </span>
-                    </>
-                  )}
-                </button>
+              <div className="flex items-center gap-2.5 text-xs">
+                <Music className="h-3.5 w-3.5 shrink-0 text-[#e4c15a]" aria-hidden="true" />
+                <span className="font-medium text-purple-100">
+                  Background Soundtrack: To The Infinity Castle
+                </span>
+              </div>
 
-                <div className="flex flex-wrap items-center gap-1 rounded-lg bg-white/5 p-1">
-                  <button
-                    type="button"
-                    onClick={() => onChangeMood('infinity')}
-                    className={`min-h-[30px] whitespace-nowrap shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                      mood === 'infinity'
-                        ? 'bg-[#d4af37]/25 text-[#f5dfa0]'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    To The Infinity Castle
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onChangeMood('wisteria')}
-                    className={`min-h-[30px] whitespace-nowrap shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                      mood === 'wisteria'
-                        ? 'bg-purple-600/45 text-purple-100'
-                        : 'text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    Shinobu Wisteria
-                  </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex min-w-[130px] items-center gap-2">
+                  <label htmlFor="hero-volume" className="text-xs text-slate-300">
+                    Volume
+                  </label>
+                  <input
+                    id="hero-volume"
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={volume}
+                    onChange={(e) => onVolumeChange(Number(e.target.value))}
+                    className="h-1.5 w-24 cursor-pointer appearance-none rounded-lg bg-purple-950 accent-[#d4af37] sm:w-28"
+                  />
+                  <span className="font-mono-tabular w-9 text-right text-xs text-slate-200">
+                    {Math.round(volume * 100)}%
+                  </span>
                 </div>
 
                 <button
                   type="button"
                   onClick={onToggleSfx}
                   aria-pressed={!sfxMuted}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-white/15 bg-[#150e28] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-[#d4af37]/50"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-white/15 bg-[#150e28] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-[#d4af37]/50"
                 >
                   {sfxMuted ? (
                     <>
@@ -197,26 +151,6 @@ export function HeroSection({
                     </>
                   )}
                 </button>
-              </div>
-
-              <div className="flex min-w-[130px] items-center gap-2">
-                <Music className="h-3.5 w-3.5 shrink-0 text-[#e4c15a]" aria-hidden="true" />
-                <label htmlFor="hero-volume" className="sr-only">
-                  Audio Volume
-                </label>
-                <input
-                  id="hero-volume"
-                  type="range"
-                  min={0}
-                  max={1}
-                  step={0.05}
-                  value={volume}
-                  onChange={(e) => onVolumeChange(Number(e.target.value))}
-                  className="h-1.5 w-24 cursor-pointer appearance-none rounded-lg bg-purple-950 accent-[#d4af37] sm:w-28"
-                />
-                <span className="font-mono-tabular w-9 text-right text-xs text-slate-200">
-                  {Math.round(volume * 100)}%
-                </span>
               </div>
             </div>
           </div>

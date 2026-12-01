@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Music, Pause, Play, Terminal } from 'lucide-react';
+import { Terminal } from 'lucide-react';
 import { AboutSection } from './components/AboutSection';
 import { AmbientAtmosphere } from './components/AmbientAtmosphere';
 import { ContactAndNewsletter } from './components/ContactAndNewsletter';
@@ -10,28 +10,23 @@ import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { KatanaDivider } from './components/KatanaDivider';
 import { Navbar } from './components/Navbar';
-import { ResumeSection } from './components/ResumeSection';
 import { TerminalModal } from './components/TerminalSection';
 import { ViewId } from './types/navigation';
-import { MusicMood, soundEngine } from './utils/soundEngine';
+import { soundEngine } from './utils/soundEngine';
 
 export default function App() {
   const [activeView, setActiveView] = useState<ViewId>('home');
   const [cliOpen, setCliOpen] = useState(false);
-  const [ambientOn, setAmbientOn] = useState(false);
   const [sfxMuted, setSfxMuted] = useState(false);
-  const [mood, setMood] = useState<MusicMood>('infinity');
   const [volume, setVolume] = useState(0.45);
+
+  useEffect(() => {
+    soundEngine.initPermanentBackgroundMusic();
+  }, []);
 
   const handleNavigate = (view: ViewId) => {
     setActiveView(view);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleToggleAmbient = () => {
-    const next = soundEngine.toggleAmbient();
-    setAmbientOn(next);
-    soundEngine.playSfx('chime');
   };
 
   const handleToggleSfx = () => {
@@ -43,23 +38,9 @@ export default function App() {
     }
   };
 
-  const handleChangeMood = (nextMood: MusicMood) => {
-    soundEngine.playSfx('katana');
-    setMood(nextMood);
-    soundEngine.setMood(nextMood);
-    if (!ambientOn) {
-      const started = soundEngine.startAmbient();
-      setAmbientOn(started);
-    }
-  };
-
   const handleVolumeChange = (nextVol: number) => {
     setVolume(nextVol);
     soundEngine.setVolume(nextVol);
-  };
-
-  const cycleDockMood = () => {
-    handleChangeMood(mood === 'infinity' ? 'wisteria' : 'infinity');
   };
 
   return (
@@ -83,12 +64,8 @@ export default function App() {
             {activeView === 'home' ? (
               <HeroSection
                 onNavigate={handleNavigate}
-                ambientOn={ambientOn}
-                onToggleAmbient={handleToggleAmbient}
                 sfxMuted={sfxMuted}
                 onToggleSfx={handleToggleSfx}
-                mood={mood}
-                onChangeMood={handleChangeMood}
                 volume={volume}
                 onVolumeChange={handleVolumeChange}
               />
@@ -108,56 +85,20 @@ export default function App() {
               <DashboardSection mode="projects" onNavigate={handleNavigate} />
             ) : null}
 
-            {activeView === 'resume' ? <ResumeSection onNavigate={handleNavigate} /> : null}
-
             {activeView === 'contact' ? <ContactAndNewsletter /> : null}
           </motion.div>
         </AnimatePresence>
       </main>
 
-      {/* Persistent Floating Bottom-Right Music & CLI Dock */}
-      <div className="no-print fixed bottom-4 right-4 z-30 hidden items-center gap-2 rounded-xl border border-[#d4af37]/40 bg-[#0b0716]/95 p-1.5 shadow-[0_0_28px_rgba(139,92,246,0.28)] backdrop-blur-md sm:flex">
-        <button
-          type="button"
-          onClick={handleToggleAmbient}
-          className={`inline-flex min-h-[36px] items-center gap-2 whitespace-nowrap shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
-            ambientOn
-              ? 'btn-antique-gold'
-              : 'bg-[#170f2b] text-slate-100 hover:bg-[#231642]'
-          }`}
-        >
-          {ambientOn ? (
-            <>
-              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Pause</span>
-            </>
-          ) : (
-            <>
-              <Play className="h-3.5 w-3.5 text-[#e4c15a]" aria-hidden="true" />
-              <span>{mood === 'infinity' ? 'Play Infinity Castle' : 'Play Wisteria'}</span>
-            </>
-          )}
-        </button>
-
-        <button
-          type="button"
-          onClick={cycleDockMood}
-          title="Switch Music Theme"
-          className="inline-flex min-h-[36px] max-w-[175px] items-center gap-1.5 truncate rounded-lg border border-[#d4af37]/25 bg-[#140d26] px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-[#d4af37]"
-        >
-          <Music className="h-3.5 w-3.5 shrink-0 text-[#e4c15a]" aria-hidden="true" />
-          <span className="truncate">
-            {mood === 'infinity' ? 'To The Infinity Castle' : 'Shinobu Wisteria'}
-          </span>
-        </button>
-
+      {/* Persistent Floating Bottom-Right CLI Dock */}
+      <div className="no-print fixed bottom-4 right-4 z-30 hidden items-center rounded-xl border border-[#d4af37]/40 bg-[#0b0716]/95 p-1.5 shadow-[0_0_28px_rgba(139,92,246,0.28)] backdrop-blur-md sm:flex">
         <button
           type="button"
           onClick={() => {
             soundEngine.playSfx('katana');
             setCliOpen(true);
           }}
-          className="font-mono-tabular inline-flex min-h-[36px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-purple-400/35 bg-[#140d26] px-3 py-1.5 text-xs font-semibold text-purple-100 transition-colors hover:border-[#d4af37]"
+          className="font-mono-tabular inline-flex min-h-[36px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-purple-400/35 bg-[#140d26] px-3.5 py-1.5 text-xs font-semibold text-purple-100 transition-colors hover:border-[#d4af37]"
         >
           <Terminal className="h-3.5 w-3.5 text-[#e4c15a]" aria-hidden="true" />
           <span>CLI ~</span>

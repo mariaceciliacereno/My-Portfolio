@@ -14,7 +14,6 @@ const DESKTOP_NAV_ITEMS: { id: ViewId; label: string }[] = [
   { id: 'education', label: 'Education' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'resume', label: 'Resume' },
 ];
 
 const MOBILE_NAV_ITEMS: { id: ViewId; label: string }[] = [
@@ -23,7 +22,6 @@ const MOBILE_NAV_ITEMS: { id: ViewId; label: string }[] = [
   { id: 'education', label: 'My Education' },
   { id: 'skills', label: 'My Skills' },
   { id: 'projects', label: 'My Projects' },
-  { id: 'resume', label: 'My Resume' },
   { id: 'contact', label: 'Contact Me' },
 ];
 
