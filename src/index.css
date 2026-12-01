@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --font-display: "Cinzel", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #05040a;
+    color: #e8e4f3;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Compositor-only Mystical Animations */
+@keyframes arcaneSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes arcaneSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes auraBreathe {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+@keyframes katanaShimmer {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.animate-sigil-slow {
+  animation: arcaneSpinSlow 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-sigil-reverse {
+  animation: arcaneSpinReverse 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-aura-breathe {
+  animation: auraBreathe 5.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-katana-shimmer {
+  animation: katanaShimmer 4.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Glowing Antique Gold Primary Button */
+.btn-antique-gold {
+  background: linear-gradient(135deg, #b8892b 0%, #e4c15a 50%, #c4932f 100%);
+  color: #090612;
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.32), inset 0 1px 0 rgba(255, 245, 205, 0.55);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease, filter 150ms ease;
+}
+
+.btn-antique-gold:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 32px rgba(228, 193, 90, 0.55), inset 0 1px 0 rgba(255, 248, 220, 0.75);
+  transform: translateY(-1px);
+}
+
+.btn-antique-gold:active {
+  transform: translateY(0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sigil-slow,
+  .animate-sigil-reverse,
+  .animate-aura-breathe,
+  .animate-katana-shimmer {
+    animation: none !important;
+  }
+  .btn-antique-gold:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #05040a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b1847;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
